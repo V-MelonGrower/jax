@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>贪吃蛇 Snake</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1 class="title">贪吃蛇</h1>
+        <p class="hint">方向键/WASD 移动 · P 暂停/继续 · R 重开</p>
+      </header>
+
+      <section class="hud" aria-label="游戏信息">
+        <div>分数：<span id="score">0</span></div>
+        <div>最高：<span id="highScore">0</span></div>
+        <div class="actions">
+          <button id="pauseBtn" type="button">暂停</button>
+          <button id="restartBtn" type="button">重开</button>
+        </div>
+      </section>
+
+      <section class="board-wrapper">
+        <canvas id="gameCanvas" aria-label="贪吃蛇游戏画布"></canvas>
+        <div id="overlay" class="overlay hidden" aria-live="polite">
+          <div id="overlayText" class="overlay-text"></div>
+          <div class="overlay-sub">按 P 继续 · 按 R 重开</div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <small>小提示：窗口失焦会自动暂停</small>
+      </footer>
+    </main>
+
+    <script defer src="./main.js"></script>
+  </body>
+</html>

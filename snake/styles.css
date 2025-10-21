@@ -1,0 +1,70 @@
+/* Basic layout */
+:root {
+  --bg: #0f1115;
+  --panel: #151821;
+  --panel-2: #1b2030;
+  --text: #e8eef8;
+  --muted: #a7b0c0;
+  --accent: #53d769;
+  --danger: #ff5d5d;
+  --grid: #202536;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: radial-gradient(1200px 800px at 10% -20%, #182032 0%, var(--bg) 60%);
+  color: var(--text);
+  font: 14px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  display: grid;
+  place-items: center;
+}
+
+.container { width: min(720px, 95vw); padding: 20px; }
+.header { text-align: center; margin-bottom: 8px; }
+.title { margin: 0 0 4px; font-size: 28px; font-weight: 700; letter-spacing: 0.5px; }
+.hint { margin: 0; color: var(--muted); }
+
+.hud {
+  margin: 14px 0 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.hud .actions { display: flex; gap: 8px; }
+button {
+  appearance: none; border: 0; border-radius: 8px; padding: 6px 10px; cursor: pointer;
+  color: #0b0e14; font-weight: 700; letter-spacing: 0.3px; background: var(--text);
+}
+button:active { transform: translateY(1px); }
+
+.board-wrapper {
+  position: relative;
+  margin: 0 auto;
+  width: min(640px, 95vw);
+  aspect-ratio: 4 / 3;
+  background: #0b0e14;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #22283a;
+  box-shadow: 0 15px 45px rgba(0,0,0,0.5);
+}
+
+/* Canvas will be scaled via CSS; JS handles DPR for crispness */
+#gameCanvas { width: 100%; height: 100%; display: block; }
+
+.overlay {
+  position: absolute; inset: 0; display: grid; place-items: center; gap: 8px;
+  background: rgba(10, 12, 20, 0.65); text-align: center;
+}
+.overlay.hidden { display: none; }
+.overlay-text { font-size: 28px; font-weight: 800; letter-spacing: 1px; }
+.overlay-sub { color: var(--muted); }
+
+.footer { text-align: center; margin-top: 10px; color: var(--muted); }
